@@ -1,0 +1,16 @@
+cff-version: 1.2.0
+message: "If you use household-heating-flexibility, please cite the paper and this software."
+title: "household-heating-flexibility: heating flexibility and demand response in apartment buildings, household by household"
+type: software
+version: 0.1.0
+license: MIT
+repository-code: "https://github.com/RedaElMakroum/household-heating-flexibility"
+authors:
+  - family-names: "El Makroum"
+    given-names: "Reda"
+    affiliation: "TU Wien"
+keywords:
+  - district heating
+  - demand response
+  - thermal flexibility
+# After publication: add the Zenodo DOI and the paper as preferred-citation.

@@ -1,0 +1,9 @@
+# time-use survey microdata (Scientific Use Files) must not be committed
+*_suf.csv
+
+__pycache__/
+*.egg-info/
+build/
+dist/
+.pytest_cache/
+.venv/

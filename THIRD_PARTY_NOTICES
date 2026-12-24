@@ -1,0 +1,35 @@
+The thermal model of a zone in src/household_heating_flexibility/building.py goes back to RC_BuildingSimulator
+(https://github.com/architecture-building-systems/RC_BuildingSimulator). Its licence follows. Please cite
+
+  Jayathissa, P., Luzzatto, M., Schmidli, J., Hofer, J., Nagy, Z., and Schlueter, A. (2017). Optimising
+  building net energy demand with dynamic BIPV shading. Applied Energy 202, 726-735.
+  https://doi.org/10.1016/j.apenergy.2017.05.083
+
+in research that uses household-heating-flexibility.
+
+------------------------------------------------------------------------------
+
+The MIT License (MIT) ammended
+
+Copyright (c) 2016 Architecture and Building Systems
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+Any use of this software in research requires a reference back to the department
+of Architecture and Building Systems of the ETH Zürich
