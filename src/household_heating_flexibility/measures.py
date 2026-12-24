@@ -43,7 +43,7 @@ class Baseline:
 
 @dataclass
 class Cap(Baseline):
-    """M1: the operator limits the supply temperature at the substation during events."""
+    """M1: the operator limits the supply temperature of the loop during events."""
 
     supply_temperature: float               # degC
 

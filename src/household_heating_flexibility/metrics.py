@@ -35,23 +35,26 @@ def _in_use(result: Result, in_use) -> np.ndarray:
 
 
 def heat_use(result: Result) -> float:
-    """Heat from the substation [MWh]."""
+    """Heat from the substation or the heat pump [MWh]."""
     return float(_study(result, result.substation_heat).sum() * STEP_HOURS / 1e6)
 
 
 def operator_cost(result: Result) -> float:
-    """Generation cost of the heat from the substation [EUR]."""
-    cost = result.heat_cost * result.substation_heat
+    """Generation cost of the heat [EUR]; with a heat pump, the cost of its electricity."""
+    if result.electricity is None:
+        cost = result.heat_cost * result.substation_heat
+    else:
+        cost = result.electricity_price * result.electricity
     return float(_study(result, cost).sum() * STEP_HOURS / 1e6)
 
 
 def peak_load(result: Result) -> float:
-    """Largest 15-min load of the substation [kW]."""
+    """Largest 15-min heat load of the substation or the heat pump [kW]."""
     return float(_study(result, result.substation_heat).max() / 1e3)
 
 
 def event_heat(result: Result) -> float:
-    """Heat from the substation during events [kWh]."""
+    """Heat from the substation or the heat pump during events [kWh]."""
     events = _study(result, result.events)
     return float(_study(result, result.substation_heat)[events].sum() * STEP_HOURS / 1e3)
 
@@ -65,6 +68,33 @@ def load_reduction_per_event(result: Result, baseline: Result) -> np.ndarray:
     """Heat avoided in each event of the study period [kWh]."""
     avoided = _study(result, baseline.substation_heat - result.substation_heat) * STEP_HOURS / 1e3
     return np.array([avoided[a:b].sum() for a, b in event_spans(_study(result, result.events))])
+
+
+def _electricity(result: Result) -> np.ndarray:
+    if result.electricity is None:
+        raise ValueError("the heating system has no heat pump")
+    return _study(result, result.electricity)
+
+
+def electricity_use(result: Result) -> float:
+    """Electricity of the heat pump [MWh]."""
+    return float(_electricity(result).sum() * STEP_HOURS / 1e6)
+
+
+def event_electricity(result: Result) -> float:
+    """Electricity of the heat pump during events [kWh]."""
+    events = _study(result, result.events)
+    return float(_electricity(result)[events].sum() * STEP_HOURS / 1e3)
+
+
+def electricity_reduction(result: Result, baseline: Result) -> float:
+    """Electricity the heat pump avoids during events [kWh]."""
+    return event_electricity(baseline) - event_electricity(result)
+
+
+def mean_cop(result: Result) -> float:
+    """Heat over electricity of the heat pump in the study period."""
+    return heat_use(result) / electricity_use(result)
 
 
 def load_increase(result: Result, baseline: Result) -> float:

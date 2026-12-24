@@ -58,7 +58,7 @@ def data_file(name: str):
 
 
 def load_inputs() -> Inputs:
-    """Weather and heat generation cost in Vienna from 3 to 18 January 2026."""
+    """Weather, heat generation cost, and day-ahead electricity price in Vienna from 3 to 18 January 2026."""
     return Inputs.from_csv(data_file("vienna_january_2026.csv"))
 
 

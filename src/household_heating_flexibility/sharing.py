@@ -4,7 +4,8 @@ Every function returns the cost reduction of each apartment against M0 [EUR]. Ch
 same in all measures (the monthly charge per floor area and the fixed charge of the dynamic
 tariff) cancel. Bills follow the Austrian Heating Costs Billing Act (HeizKG): 70 % by consumption
 and 30 % by floor area. Consumption is the heat from the radiators, which heat cost allocators
-measure.
+measure. The default price of the flat tariff is one for district heating; with a heat pump, give
+the price of heat in your building.
 """
 
 from __future__ import annotations

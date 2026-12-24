@@ -24,8 +24,8 @@ class Result:
     time: np.ndarray                    # local start of each step, datetime64
     study_start: int
     events: np.ndarray                  # bool per step
-    heat_cost: np.ndarray               # EUR/MWh
-    substation_heat: np.ndarray         # W, (steps,)
+    heat_cost: np.ndarray               # EUR/MWh, see Scenario.heat_cost
+    substation_heat: np.ndarray         # W, (steps,), from the substation or the heat pump
     radiator_heat: np.ndarray           # W, (steps, zones), from the radiators to the rooms
     water_heat: np.ndarray              # W, (steps, zones), from the water to the radiators
     supply: np.ndarray                  # degC, (steps + 1,)
@@ -33,6 +33,9 @@ class Result:
     air: np.ndarray                     # degC, (steps + 1, zones)
     mass: np.ndarray                    # degC, (steps + 1, zones)
     radiator: np.ndarray                # degC, (steps + 1, zones)
+    # with a heat pump only
+    electricity: np.ndarray | None = None           # W, (steps,)
+    electricity_price: np.ndarray | None = None     # EUR/MWh
 
     @property
     def n_apartments(self) -> int:
@@ -49,12 +52,13 @@ class Result:
         return self.operative[:, self.n_apartments:]
 
     def save(self, path: str | Path) -> None:
-        np.savez_compressed(path, **{f.name: getattr(self, f.name) for f in fields(self)})
+        np.savez_compressed(path, **{f.name: getattr(self, f.name) for f in fields(self)
+                                     if getattr(self, f.name) is not None})
 
     @classmethod
     def load(cls, path: str | Path) -> Result:
         with np.load(path) as data:
-            values = {f.name: data[f.name] for f in fields(cls)}
+            values = {f.name: data[f.name] for f in fields(cls) if f.name in data}
         values["measure"], values["study_start"] = str(values["measure"]), int(values["study_start"])
         return cls(**values)
 
@@ -75,7 +79,8 @@ def simulate(scenario: Scenario, measure=None) -> Result:
     trace = {name: np.empty((steps + 1, zones)) for name in ("operative", "air", "mass", "radiator")}
     trace["supply"] = np.empty(steps + 1)
     heat = {name: np.zeros((steps, zones)) for name in ("radiator_heat", "water_heat")}
-    substation = np.zeros(steps)
+    substation, electricity = np.zeros(steps), np.zeros(steps)
+    pump = heating.heat_pump
 
     def record(t):
         trace["operative"][t], trace["air"][t], trace["mass"][t] = state.operative, state.air, state.mass
@@ -99,8 +104,12 @@ def simulate(scenario: Scenario, measure=None) -> Result:
             heat["water_heat"][t] += inflow
             heat["radiator_heat"][t] += output
             substation[t] += power
+            if pump:
+                electricity[t] += power / pump.cop(supply, inputs.outdoor[t])
         record(t + 1)
     return Result(measure=measure.code, time=inputs.time.to_numpy(), study_start=scenario.study_start,
-                  events=scenario.events.copy(), heat_cost=inputs.heat_cost.copy(),
+                  events=scenario.events.copy(), heat_cost=scenario.heat_cost.copy(),
                   substation_heat=substation / SUBSTEPS,
+                  electricity=electricity / SUBSTEPS if pump else None,
+                  electricity_price=inputs.electricity_price.copy() if pump else None,
                   **{name: values / SUBSTEPS for name, values in heat.items()}, **trace)

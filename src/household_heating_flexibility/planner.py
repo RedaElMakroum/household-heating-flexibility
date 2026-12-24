@@ -27,7 +27,6 @@ COST_SCALE = 1e-3
 RAMP_PENALTY = 0.002         # per W change between steps, 5e-7 EUR/W; breaks ties between steps
                              # of equal cost
 COMFORT_PENALTY = 1.0e6      # per K and step; makes the comfort limits effectively hard
-WATER_DROP_TO_MEAN = 10.0    # K, supply to mean radiator water at rated flow
 ROOM_FOR_LIMIT = 20.0        # degC, room temperature assumed for the radiator limit
 
 
@@ -157,6 +156,7 @@ def planning_windows(events: np.ndarray, before: int, after: int, look_ahead: in
 def follow_plans(measure, scenario, control):
     """Let the valve heads of ``control`` follow the plans of every apartment (M3)."""
     building, heating, inputs = scenario.building, scenario.heating, scenario.inputs
+    heat_cost = scenario.heat_cost
     events, n = scenario.events, building.n_apartments
     windows = {w[0]: w for w in planning_windows(
         events, round(measure.window_before_h * STEPS_PER_HOUR),
@@ -171,7 +171,7 @@ def follow_plans(measure, scenario, control):
     lower += measure.margin
     upper = np.full_like(lower, measure.preheat_limit)
     supply = heating.supply_setpoint(inputs.outdoor)[:, None]
-    limit = heating.radiator_output(supply - WATER_DROP_TO_MEAN, ROOM_FOR_LIMIT)
+    limit = heating.radiator_output(supply - 0.5 * heating.parameters.water_drop, ROOM_FOR_LIMIT)
 
     coefficients = NetworkCoefficients(building)
     gains = scenario.planning_gains or scenario.gains
@@ -185,7 +185,7 @@ def follow_plans(measure, scenario, control):
         if t not in windows:
             return
         _, end, last = windows[t]
-        cost = inputs.heat_cost[t:last].copy()
+        cost = heat_cost[t:last].copy()
         if last > end:
             cost[end - t:] = cost[end - t:].mean()
         steps = np.arange(t, end)

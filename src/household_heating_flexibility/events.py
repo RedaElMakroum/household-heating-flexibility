@@ -1,4 +1,4 @@
-"""Demand response events from the heat generation cost."""
+"""Demand response events from the heat generation cost or the electricity price."""
 
 from __future__ import annotations
 
@@ -10,7 +10,8 @@ from .inputs import STEPS_PER_HOUR
 def find_events(heat_cost: np.ndarray, study_start: int = 0, share: float = 0.2,
                 tolerance: float = 0.5, longest_gap_h: float = 1.0,
                 shortest_event_h: float = 0.5) -> np.ndarray:
-    """Steps in which heat is expensive, as a boolean array.
+    """Steps in which heat is expensive, as a boolean array. For a heat pump, give the electricity
+    price as ``heat_cost``.
 
     An event covers every step whose cost reaches the ``1 - share`` quantile of the study period
     (the steps from ``study_start`` on) to within ``tolerance`` [EUR/MWh]. The tolerance takes the

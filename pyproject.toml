@@ -11,7 +11,7 @@ requires-python = ">=3.10"
 license = "MIT"
 license-files = ["LICENSE", "THIRD_PARTY_NOTICES"]
 authors = [{ name = "Reda El Makroum" }]
-keywords = ["demand response", "heating flexibility", "apartment buildings", "households", "building simulation", "district heating"]
+keywords = ["demand response", "heating flexibility", "apartment buildings", "households", "building simulation", "load shifting", "heat pump", "district heating"]
 classifiers = [
     "Intended Audience :: Science/Research",
     "Programming Language :: Python :: 3",
