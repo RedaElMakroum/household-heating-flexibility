@@ -1,5 +1,7 @@
 # household-heating-flexibility
 
+[![tests](https://github.com/RedaElMakroum/household-heating-flexibility/actions/workflows/tests.yml/badge.svg)](https://github.com/RedaElMakroum/household-heating-flexibility/actions/workflows/tests.yml) [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/RedaElMakroum/household-heating-flexibility/blob/main/examples/explore.ipynb)
+
 An open-source Python package that simulates demand response and load shifting in the heating of apartment buildings, household by household. A thermal RC model covers the rooms, the radiators, and the central heating of a multi-apartment building in 1-min steps. The heat comes from a district heating substation or a central heat pump. The package compares measures that move heat use away from expensive hours by their flexibility, their cost, and the comfort of the residents, and it shares the cost reduction among the households.
 
 ![Overview: a building, weather and heat cost, events, and households go in. Three measures, Cap, Shed, and Shift, act during demand response events, and four schemes share the savings. The outputs show the heat load and indoor temperature around one event, and the share of heat each measure avoids in the original and the renovated building.](docs/overview.png)
@@ -88,6 +90,7 @@ The efficiency follows published curves for the temperature lift from the heat s
 
 ## Examples
 
+- `examples/explore.ipynb` is a notebook with plots: change the building, the measures, or the heat source and see what happens. It also runs in [Google Colab](https://colab.research.google.com/github/RedaElMakroum/household-heating-flexibility/blob/main/examples/explore.ipynb). On your computer, install it with `pip install ".[notebook]"`.
 - `examples/quick_start.py` sets up a building of your own and compares M1 and M2.
 - `examples/parameters.py` changes the supply cap of M1 and the lowest room temperature of M2 and shows the effect on flexibility, cost, and comfort.
 - `examples/heat_pump.py` heats the renovated Viennese building with an air-source heat pump and compares M1, M2, and M3 at the electricity price.
@@ -165,6 +168,10 @@ The tests check the geometry, the energy balance, the heating system, the heat p
 - Building: TABULA archetype AT.N.AB.02, Austrian apartment blocks from 1919 to 1944.
 - Household types in the ready-made case: Austrian municipal housing in EU-SILC 2020.
 - Flat tariff: Wien Energie, 2025/26, including VAT.
+
+## Contributing
+
+Questions, bug reports, and ideas are welcome as [issues](https://github.com/RedaElMakroum/household-heating-flexibility/issues), see `CONTRIBUTING.md`.
 
 ## Citation and licence
 
