@@ -5,14 +5,16 @@ type: software
 version: 0.1.0
 date-released: 2026-12-25
 license: MIT
+doi: 10.5281/zenodo.25629789
 repository-code: "https://github.com/RedaElMakroum/household-heating-flexibility"
 authors:
   - family-names: "El Makroum"
     given-names: "Reda"
     affiliation: "TU Wien"
+    orcid: "https://orcid.org/0009-0000-4341-5407"
 keywords:
   - district heating
   - heat pump
   - demand response
   - thermal flexibility
-# After publication: add the Zenodo DOI and the paper as preferred-citation.
+# After publication: add the paper as preferred-citation.

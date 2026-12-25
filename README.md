@@ -1,6 +1,6 @@
 # household-heating-flexibility
 
-[![tests](https://github.com/RedaElMakroum/household-heating-flexibility/actions/workflows/tests.yml/badge.svg)](https://github.com/RedaElMakroum/household-heating-flexibility/actions/workflows/tests.yml) [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/RedaElMakroum/household-heating-flexibility/blob/main/examples/explore.ipynb)
+[![tests](https://github.com/RedaElMakroum/household-heating-flexibility/actions/workflows/tests.yml/badge.svg)](https://github.com/RedaElMakroum/household-heating-flexibility/actions/workflows/tests.yml) [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/RedaElMakroum/household-heating-flexibility/blob/main/examples/explore.ipynb) [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25629789.svg)](https://doi.org/10.5281/zenodo.25629789)
 
 An open-source Python package that simulates demand response and load shifting in the heating of apartment buildings, household by household. A thermal RC model covers the rooms, the radiators, and the central heating of a multi-apartment building in 1-min steps. The heat comes from a district heating substation or a central heat pump. The package compares measures that move heat use away from expensive hours by their flexibility, their cost, and the comfort of the residents, and it shares the cost reduction among the households.
 
@@ -175,7 +175,19 @@ Questions, bug reports, and ideas are welcome as [issues](https://github.com/Red
 
 ## Citation and licence
 
-The package was developed for the paper *Modeling Household-Level Effects of Demand Response in District-Heated Multi-Apartment Buildings* (El Makroum and Kranzl, in preparation). If you use it, please cite the paper and the software, see `CITATION.cff`.
+The package was developed for the paper *Modeling Household-Level Effects of Demand Response in District-Heated Multi-Apartment Buildings* (El Makroum and Kranzl, in preparation). If you use it, please cite the paper and the software:
+
+```bibtex
+@software{elmakroum_household_heating_flexibility,
+  author    = {El Makroum, Reda},
+  title     = {household-heating-flexibility: heating flexibility and demand response in apartment buildings, household by household},
+  year      = {2026},
+  publisher = {Zenodo},
+  doi       = {10.5281/zenodo.25629789}
+}
+```
+
+This DOI always leads to the latest version. Zenodo also lists one for each version.
 
 MIT, see `LICENSE`. The zone model goes back to RC_BuildingSimulator of ETH Zurich, which asks to be cited in research, see `THIRD_PARTY_NOTICES`.
 
