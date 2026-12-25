@@ -4,7 +4,7 @@
 
 An open-source Python package that simulates demand response and load shifting in the heating of apartment buildings, household by household. A thermal RC model covers the rooms, the radiators, and the central heating of a multi-apartment building in 1-min steps. The heat comes from a district heating substation or a central heat pump. The package compares measures that move heat use away from expensive hours by their flexibility, their cost, and the comfort of the residents, and it shares the cost reduction among the households.
 
-![Overview: a building, weather and heat cost, events, and households go in. Three measures, Cap, Shed, and Shift, act during demand response events, and four schemes share the savings. The outputs show the heat load and indoor temperature around one event, and the share of heat each measure avoids in the original and the renovated building.](docs/overview.png)
+![Overview: a building, weather and heat cost, events, and households go in. Three measures, Cap, Shed, and Shift, act during demand response events, and four schemes share the savings. The outputs show the heat load and indoor temperature around one event, and the share of heat each measure avoids in the original and the renovated building.](https://raw.githubusercontent.com/RedaElMakroum/household-heating-flexibility/main/docs/overview.png)
 
 *Both charts show the ready-made case with every room always in use (`S1` and `S3`). The indoor temperature is the mean of all living rooms.*
 

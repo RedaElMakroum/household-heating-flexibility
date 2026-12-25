@@ -3,6 +3,7 @@ message: "If you use household-heating-flexibility, please cite the paper and th
 title: "household-heating-flexibility: heating flexibility and demand response in apartment buildings, household by household"
 type: software
 version: 0.1.0
+date-released: 2026-12-25
 license: MIT
 repository-code: "https://github.com/RedaElMakroum/household-heating-flexibility"
 authors:
