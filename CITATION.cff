@@ -1,8 +1,8 @@
 cff-version: 1.2.0
 message: "If you use household-heating-flexibility, please cite the paper and this software."
-title: "household-heating-flexibility: heating flexibility and demand response in apartment buildings, household by household"
+title: "household-heating-flexibility: Simulation of household-level demand response in district-heated apartment buildings"
 type: software
-version: 0.1.0
+version: 0.1.1
 date-released: 2026-12-25
 license: MIT
 doi: 10.5281/zenodo.25629789

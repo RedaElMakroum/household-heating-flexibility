@@ -1,8 +1,8 @@
-# household-heating-flexibility
+# household-heating-flexibility: Simulation of household-level demand response in district-heated apartment buildings
 
 [![tests](https://github.com/RedaElMakroum/household-heating-flexibility/actions/workflows/tests.yml/badge.svg)](https://github.com/RedaElMakroum/household-heating-flexibility/actions/workflows/tests.yml) [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/RedaElMakroum/household-heating-flexibility/blob/main/examples/explore.ipynb) [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25629789.svg)](https://doi.org/10.5281/zenodo.25629789)
 
-An open-source Python package that simulates demand response and load shifting in the heating of apartment buildings, household by household. A thermal RC model covers the rooms, the radiators, and the central heating of a multi-apartment building in 1-min steps. The heat comes from a district heating substation or a central heat pump. The package compares measures that move heat use away from expensive hours by their flexibility, their cost, and the comfort of the residents, and it shares the cost reduction among the households.
+An open-source Python package that simulates how demand response and load shifting in the heating of an apartment building affect every household. A thermal RC model covers the rooms, the radiators, and the central heating of a multi-apartment building in 1-min steps. The heat comes from a district heating substation or a central heat pump. The package compares measures that move heat use away from expensive hours by their flexibility, their cost, and the comfort of the residents, and it shares the cost reduction among the households.
 
 ![Overview: a building, weather and heat cost, events, and households go in. Three measures, Cap, Shed, and Shift, act during demand response events, and four schemes share the savings. The outputs show the heat load and indoor temperature around one event, and the share of heat each measure avoids in the original and the renovated building.](https://raw.githubusercontent.com/RedaElMakroum/household-heating-flexibility/main/docs/overview.png)
 
@@ -30,6 +30,12 @@ It does not cover heat pumps in single apartments, floor heating, domestic hot w
 ## Install
 
 Python 3.10 or newer. No commercial solver is needed: the plans of M3 are linear programs solved with HiGHS through SciPy.
+
+```bash
+pip install household-heating-flexibility
+```
+
+To get the examples and the tests as well, clone the repository:
 
 ```bash
 git clone https://github.com/RedaElMakroum/household-heating-flexibility.git
@@ -180,7 +186,7 @@ The package was developed for the paper *Modeling Household-Level Effects of Dem
 ```bibtex
 @software{elmakroum_household_heating_flexibility,
   author    = {El Makroum, Reda},
-  title     = {household-heating-flexibility: heating flexibility and demand response in apartment buildings, household by household},
+  title     = {household-heating-flexibility: Simulation of household-level demand response in district-heated apartment buildings},
   year      = {2026},
   publisher = {Zenodo},
   doi       = {10.5281/zenodo.25629789}

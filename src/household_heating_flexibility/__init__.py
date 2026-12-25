@@ -1,4 +1,4 @@
-"""household-heating-flexibility: heating flexibility and demand response in apartment buildings.
+"""household-heating-flexibility: Simulation of household-level demand response in district-heated apartment buildings.
 
 Simulates the rooms, the radiators, and the central heat supply (a district heating substation or a
 heat pump) of a multi-apartment building and compares demand response measures by their flexibility,
@@ -17,7 +17,7 @@ from .occupancy import Households, Occupancy
 from .scenario import Scenario
 from .simulation import Result, simulate
 
-__version__ = "0.1.0"
+__version__ = "0.1.1"
 
 __all__ = ["LOW_TEMPERATURE", "Baseline", "Building", "Cap", "Control", "Envelope", "Gains", "HeatPump",
            "HeatingParameters", "HeatingSystem", "Households", "Inputs", "Occupancy", "Result", "Scenario", "Shed",

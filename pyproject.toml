@@ -4,8 +4,8 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "household-heating-flexibility"
-version = "0.1.0"
-description = "Heating flexibility and demand response in apartment buildings, household by household: flexibility, costs, and comfort"
+version = "0.1.1"
+description = "Simulation of household-level demand response in district-heated apartment buildings"
 readme = "README.md"
 requires-python = ">=3.10"
 license = "MIT"

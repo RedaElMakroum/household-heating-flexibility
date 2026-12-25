@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.1.1 (2026-12-25)
+
+- New title. The model and its results are unchanged.
+- The package can be installed with `pip install household-heating-flexibility`.
+
 ## 0.1.0 (2026-12-25)
 
 First version.
